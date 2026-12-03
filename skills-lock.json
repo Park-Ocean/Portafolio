@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "deploy-to-vercel": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-cli": {
+      "commit": "155eacfa16840e68ae54bc50ee72fc8e16733857",
+      "computedHash": "2adc0fa8dffa6b9867e47923aaa892727d6e8f073c6a7f87aa2ae59089dc422d",
+      "skillPath": "skills/vercel-cli/SKILL.md",
+      "source": "vercel/vercel",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
