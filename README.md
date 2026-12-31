@@ -1,16 +1,55 @@
-# React + Vite
+# Portafolio — Bastian Apablaza
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portafolio web vertical de estilo editorial moderno con superficies glassmórficas tipo Apple, video de fondo optimizado en GPU y visor interactivo de proyectos con pestañas (**Resumen**, **Problemática** y **Decisiones**).
 
-Currently, two official plugins are available:
+- **Sitio publicado:** https://portafolio-rosy-nu.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- **React 19** + **Vite 8**
+- **CSS moderno** (tokens de diseño, `backdrop-filter`, `clip-path` y `prefers-reduced-motion`)
+- **Lucide React** para iconografía
+- **Oxlint** para análisis estático
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Requisitos previos
 
-## Expanding the Oxlint configuration
+- [Node.js](https://nodejs.org/) 20 o superior
+- `npm` (incluido con Node.js)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Cómo correr el proyecto en local
+
+1. Clona el repositorio e ingresa a la carpeta:
+
+```bash
+git clone https://github.com/Park-Ocean/Portafolio.git
+cd Portafolio
+```
+
+2. Instala las dependencias:
+
+```bash
+npm install
+```
+
+3. Inicia el servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+Vite levantará la aplicación normalmente en `http://localhost:5173`.
+
+## Scripts disponibles
+
+| Comando | Descripción |
+| :--- | :--- |
+| `npm run dev` | Levanta el entorno de desarrollo con recarga en vivo |
+| `npm run build` | Genera la compilación de producción en `dist/` |
+| `npm run preview` | Previsualiza localmente la compilación de `dist/` |
+| `npm run lint` | Ejecuta `oxlint` sobre el proyecto |
+
+## Personalización rápida
+
+- **Perfil, tecnologías, foto de retrato y proyectos:** editar [`src/data/portfolioData.js`](./src/data/portfolioData.js).
+- **Video de fondo:** reemplazar [`public/bg-loop.mp4`](./public/bg-loop.mp4).
+- **Ícono de pestaña (favicon):** reemplazar [`public/favicon.svg`](./public/favicon.svg).

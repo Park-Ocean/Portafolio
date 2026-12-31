@@ -1,111 +1,188 @@
+/* ==========================================================================
+   Design Tokens — Modern Editorial Print × Apple Glassmorphism
+   ========================================================================== */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  color-scheme: light;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Ink Palette — Black primary text, White secondary/muted labels */
+  --paper-base: #f3efe7;
+  --paper-warm: #ebe4d8;
+  --paper-solid: #faf8f4;
+  --ink-primary: #111111;
+  --ink-secondary: #1a1816;
+  --ink-muted: #ffffff;
+  --ink-subtle: rgba(255, 255, 255, 0.92);
+  --ink-accent: #111111;
+  --ink-accent-soft: rgba(17, 17, 17, 0.14);
+  --pill-solid-bg: rgba(16, 15, 14, 0.84);
+  --pill-solid-fg: #ffffff;
+  --rule-hairline: rgba(17, 17, 17, 0.16);
+  --rule-strong: rgba(17, 17, 17, 0.3);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Apple-style Low-Opacity Glass Materials (~75% transparency / 25% opacity) */
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 253, 249, 0.25) 0%,
+    rgba(252, 249, 243, 0.18) 55%,
+    rgba(255, 253, 249, 0.25) 100%
+  );
+  --glass-bg-hover: linear-gradient(
+    145deg,
+    rgba(255, 254, 251, 0.34) 0%,
+    rgba(253, 250, 245, 0.24) 100%
+  );
+  --glass-bg-window: linear-gradient(
+    152deg,
+    rgba(255, 254, 251, 0.28) 0%,
+    rgba(252, 249, 243, 0.2) 58%,
+    rgba(255, 253, 249, 0.25) 100%
+  );
+  --glass-bg-nav: rgba(252, 249, 243, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-border-outer: rgba(24, 21, 18, 0.08);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(24, 21, 18, 0.05);
+  --glass-shadow: 0 2px 6px rgba(14, 16, 28, 0.08),
+    0 18px 40px -16px rgba(14, 16, 28, 0.22);
+  --glass-shadow-window: 0 4px 10px rgba(14, 16, 28, 0.09),
+    0 28px 66px -22px rgba(14, 16, 28, 0.28),
+    0 8px 22px -10px rgba(14, 16, 28, 0.12);
+  --glass-blur: 16px;
+  --glass-blur-window: 20px;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion Tokens (emil-design-eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Layout Rhythm */
+  --container-max: 1180px;
+  --radius-card: 22px;
+  --radius-window: 26px;
+  --radius-pill: 999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--paper-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--paper-base);
+  line-height: 1.65;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+::selection {
+  background: rgba(29, 53, 64, 0.16);
+  color: var(--ink-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ink-accent);
+  outline-offset: 3px;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+h2,
+h3,
+h4,
+h5,
+p,
+ul,
+ol,
+dl,
+dt,
+dd,
+figure,
+blockquote {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+ul,
+ol {
+  padding: 0;
+  list-style: none;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-solid-bg);
+  color: var(--pill-solid-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-220%);
+  transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Reduced Motion & Accessibility Overrides (apple-design §14)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --glass-bg: var(--paper-solid);
+    --glass-bg-hover: #ffffff;
+    --glass-bg-window: var(--paper-solid);
+    --glass-bg-nav: var(--paper-solid);
+    --glass-border: rgba(24, 21, 18, 0.24);
+    --glass-border-outer: rgba(24, 21, 18, 0.24);
+    --glass-blur: 0px;
+    --glass-blur-window: 0px;
+  }
 }
